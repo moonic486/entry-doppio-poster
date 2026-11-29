@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Doppio — mid-sentence</title>
+<link rel="stylesheet" href="base.css">
+<style>
+  body {
+    background:
+      radial-gradient(760px 540px at 96% -8%, rgba(244, 164, 126, 0.30), rgba(244, 164, 126, 0) 68%),
+      radial-gradient(680px 520px at -12% 108%, rgba(59, 44, 86, 0.07), rgba(59, 44, 86, 0) 70%),
+      #f3eee9;
+  }
+  blockquote { margin-left: -4px; }
+  body { display: flex; flex-direction: column; }
+  .page { flex: 1; height: auto; padding-bottom: 0; }
+  .bandfoot {
+    position: relative;
+    flex: none;
+    height: 380px;
+    overflow: hidden;
+    background:
+      radial-gradient(520px 340px at 4% 0%, rgba(244, 164, 126, 0.16), rgba(244, 164, 126, 0) 70%),
+      linear-gradient(158deg, #42305f 0%, #3b2c56 52%, #2b1f40 100%);
+    color: var(--cream);
+    padding: 36px 62px 38px;
+    display: flex;
+    flex-direction: column;
+  }
+  .bandfoot .orb {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .bandfoot .orb.one {
+    width: 430px;
+    height: 430px;
+    right: -76px;
+    top: -206px;
+    background: #f4a47e;
+    opacity: 0.09;
+  }
+  .bandfoot .orb.two {
+    width: 300px;
+    height: 300px;
+    right: 98px;
+    top: -128px;
+    background: #f0664a;
+    opacity: 0.1;
+  }
+  .bf-top {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.19em;
+    color: rgba(243, 238, 233, 0.46);
+  }
+  .bf-top b { color: rgba(243, 238, 233, 0.76); font-weight: 600; }
+  .bf-main {
+    position: relative;
+    z-index: 2;
+    margin-top: 25px;
+    font-size: 40px;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    font-weight: 500;
+    color: rgba(243, 238, 233, 0.88);
+  }
+  .bf-main b { color: #fff9f3; font-weight: 700; }
+  .bf-main .soft { color: #f4a47e; }
+  .bf-sub {
+    position: relative;
+    z-index: 2;
+    margin-top: 7px;
+    font-size: 20px;
+    font-weight: 450;
+    letter-spacing: 0.005em;
+    color: rgba(243, 238, 233, 0.55);
+  }
+  .bf-line {
+    position: relative;
+    z-index: 2;
+    height: 1px;
+    background: rgba(243, 238, 233, 0.17);
+    margin-top: auto;
+  }
+  .bf-row {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-top: 21px;
+  }
+  .bf-url {
+    font-size: 54px;
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    line-height: 1;
+    color: #fff9f3;
+  }
+  .bf-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    background: var(--orange);
+    color: #fff9f4;
+    border-radius: 999px;
+    padding: 13px 21px 13px 23px;
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    box-shadow: 0 12px 26px -10px rgba(240, 102, 74, 0.75);
+    margin-bottom: 2px;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="top">
+    <div class="logo">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 100"><defs><clipPath id="y"><circle cx="42" cy="46" r="26"/></clipPath></defs><circle cx="42" cy="46" r="26" fill="#3B2C56"/><circle cx="62" cy="58" r="22" fill="#F0664A"/><circle cx="62" cy="58" r="22" fill="#F4A47E" clip-path="url(#y)"/><text x="100" y="68" font-family="Outfit" font-weight="700" font-size="50" fill="#3B2C56">Dop<tspan fill="#F0664A">p</tspan>io</text></svg>
+    </div>
+    <div class="topmeta">
+      AI NOTE TAKER · 60+ LANGUAGES
+      <span class="dim">FOR MEETINGS, CLASSES &amp; CALLS</span>
+    </div>
+  </header>
+  <div class="rule"></div>
+
+  <section class="quote-wrap">
+    <div class="qmeta">
+      <span class="dot"></span>
+      <span>IN THE CALL</span>
+      <span class="bar"></span>
+      <span>10:42:06</span>
+      <span class="tags"><span class="tag bn">BN</span><span class="tag en">EN</span></span>
+    </div>
+
+    <div class="speaker">
+      <span class="avatar">T</span>
+      <span>TANVIR</span>
+      <span class="role">PRODUCT</span>
+      <span class="time">00:47:12</span>
+    </div>
+
+    <blockquote>
+      <span class="ln"><span class="bn">আমরা কি</span> <em>Friday</em><span class="dash">-</span><span class="bn">এর</span></span>
+      <span class="ln"><span class="bn">মধ্যে</span> <em>ship</em> <span class="bn">করতে</span></span>
+      <span class="ln"><span class="bn">পারব</span><span class="q">?</span></span>
+    </blockquote>
+
+    <p class="gloss">
+      <span class="tr">“Can we ship by Friday?”</span>
+      <span class="sep"></span>
+      <span>One sentence. Two languages. 60+ supported.</span>
+    </p>
+  </section>
+
+  <section class="note">
+    <div class="note-head">
+      <div class="note-title">Product sync <span>· 47 min · 4 speakers</span></div>
+      <div class="ready"><i></i>SUMMARY READY</div>
+    </div>
+    <div class="note-rule"></div>
+    <div class="note-grid">
+      <div class="summary">
+        <h4>SUMMARY</h4>
+        <p><b>Ship Friday.</b> QA signs off Thursday; release notes go out Friday morning.</p>
+      </div>
+      <div class="actions">
+        <h4>ACTION ITEMS</h4>
+        <div class="item"><span class="box"></span><b>Tanvir</b> final QA <span class="due">THU</span></div>
+        <div class="item"><span class="box"></span><b>Priya</b> release notes <span class="due">FRI</span></div>
+      </div>
+    </div>
+    <div class="note-foot">
+      <div class="ask"><b>Ask Doppio</b>: <span class="q">“When do we ship?”</span> <span class="at">answered 10:44</span></div>
+      <div class="spk">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><circle cx="5.1" cy="4.4" r="2.1" stroke="#3B2C56" stroke-opacity=".45" stroke-width="1.1"/><path d="M1.4 11.8c.4-1.9 1.8-3 3.7-3s3.3 1.1 3.7 3" stroke="#3B2C56" stroke-opacity=".45" stroke-width="1.1" stroke-linecap="round"/><circle cx="10.4" cy="5.5" r="1.5" stroke="#3B2C56" stroke-opacity=".45" stroke-width="1.1"/></svg>
+        Speakers labeled
+      </div>
+    </div>
+  </section>
+
+  </div>
+
+  <footer class="bandfoot">
+    <div class="orb one"></div>
+    <div class="orb two"></div>
+    <div class="bf-top">
+      <span><b>AI NOTE TAKER</b> &nbsp;FOR MEETINGS, CLASSES &amp; CALLS</span>
+      <span>60+ LANGUAGES · BANGLA + ENGLISH MID-SENTENCE</span>
+    </div>
+    <div class="bf-main"><b>No bot joins.</b> <span class="soft">Audio isn’t kept.</span></div>
+    <div class="bf-sub">Free: 2 hours a month, no card.</div>
+    <div class="bf-line"></div>
+    <div class="bf-row">
+      <div class="bf-url">heydoppio.com</div>
+      <div class="bf-cta">Try free
+        <svg width="15" height="12" viewBox="0 0 15 12" fill="none" aria-hidden="true"><path d="M1 6h12M9 1.5 13.5 6 9 10.5" stroke="#FFF9F4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Doppio — no bot, notes anyway</title>
+<link rel="stylesheet" href="base.css">
+<style>
+  body {
+    display: flex;
+    flex-direction: column;
+    background:
+      radial-gradient(760px 520px at 0% 0%, rgba(244, 164, 126, 0.24), rgba(244, 164, 126, 0) 66%),
+      radial-gradient(620px 480px at 100% 104%, rgba(59, 44, 86, 0.06), rgba(59, 44, 86, 0) 70%),
+      #f6f2eb;
+  }
+  .topwrap { padding: 56px 62px 0; }
+
+  .hero { margin-top: 35px; }
+  h1 {
+    margin: 0;
+    font-family: "Archivo Black", sans-serif;
+    font-weight: 400;
+    font-size: 126px;
+    line-height: 0.9;
+    letter-spacing: -0.045em;
+    color: var(--ink);
+  }
+  h1 .l2 { display: block; white-space: nowrap; margin-top: 3px; }
+  h1 .serif {
+    font-family: "Fraunces", serif;
+    font-style: italic;
+    font-weight: 620;
+    font-variation-settings: "opsz" 144, "wght" 620;
+    font-size: 151px;
+    line-height: 0.9;
+    letter-spacing: -0.058em;
+    color: var(--orange);
+    margin-left: 1px;
+  }
+  .sub {
+    margin: 23px 0 0;
+    max-width: 770px;
+    font-size: 19.5px;
+    line-height: 1.55;
+    color: rgba(59, 44, 86, 0.64);
+    font-weight: 450;
+    letter-spacing: -0.005em;
+  }
+  .sub b { color: var(--ink); font-weight: 600; }
+
+  .factrow {
+    display: grid;
+    grid-template-columns: 1.02fr 1fr 0.98fr;
+    border-top: 1px solid rgba(59, 44, 86, 0.18);
+    margin-top: 27px;
+    padding-top: 13px;
+  }
+  .fact + .fact { border-left: 1px solid rgba(59, 44, 86, 0.18); padding-left: 26px; }
+  .fact b {
+    display: block;
+    font-size: 15.5px;
+    font-weight: 600;
+    letter-spacing: -0.012em;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+  .fact span {
+    display: block;
+    margin-top: 4px;
+    font-size: 12.5px;
+    line-height: 1.3;
+    color: rgba(59, 44, 86, 0.52);
+    font-weight: 450;
+  }
+
+  /* ---------- call stage ---------- */
+  .band {
+    position: relative;
+    width: 1080px;
+    height: 390px;
+    margin-top: 30px;
+    overflow: hidden;
+    background:
+      radial-gradient(520px 300px at 8% -10%, rgba(244, 164, 126, 0.22), rgba(244, 164, 126, 0) 70%),
+      radial-gradient(420px 300px at 96% 110%, rgba(240, 102, 74, 0.12), rgba(240, 102, 74, 0) 70%),
+      linear-gradient(160deg, #44325f 0%, #3b2c56 46%, #2b1f40 100%);
+    color: var(--cream);
+  }
+  .band::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.035), transparent 26%);
+    pointer-events: none;
+  }
+  .band-inner { position: relative; z-index: 2; padding: 25px 62px 0; }
+  .band-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.19em;
+    color: rgba(243, 238, 233, 0.5);
+  }
+  .band-top b { color: rgba(243, 238, 233, 0.86); font-weight: 600; }
+  .band-top .r { letter-spacing: 0.16em; color: rgba(243, 238, 233, 0.42); }
+
+  .people {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 29px;
+  }
+  .person { width: 124px; text-align: center; }
+  .disc {
+    width: 124px;
+    height: 124px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 29px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #3b2c56;
+    margin: 0 auto;
+    box-shadow: inset 0 -8px 18px rgba(59, 44, 86, 0.12);
+  }
+  .d1 { background: linear-gradient(150deg, #f9c5a8 0%, #f0664a 100%); }
+  .d2 { background: linear-gradient(150deg, #f1ebf7 0%, #cbbddf 100%); }
+  .d3 { background: linear-gradient(150deg, #f8d2c1 0%, #f4a47e 100%); }
+  .d4 { background: linear-gradient(150deg, #eee5d3 0%, #cbbc9f 100%); }
+  .person .nm {
+    margin-top: 12px;
+    font-size: 14.5px;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+    color: rgba(243, 238, 233, 0.95);
+  }
+  .person .rl {
+    margin-top: 3px;
+    font-size: 8.5px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    color: rgba(243, 238, 233, 0.4);
+  }
+  .person.nobot .disc {
+    background: rgba(243, 238, 233, 0.03);
+    border: 1.5px dashed rgba(243, 238, 233, 0.4);
+    box-shadow: none;
+  }
+  .person.nobot .zero {
+    font-family: "Fraunces", serif;
+    font-style: italic;
+    font-weight: 550;
+    font-variation-settings: "opsz" 144, "wght" 550;
+    font-size: 62px;
+    line-height: 1;
+    color: var(--orange);
+    letter-spacing: -0.07em;
+    margin-top: -3px;
+  }
+  .person.nobot .nm { color: var(--cream); font-weight: 600; }
+  .person.nobot .rl { color: rgba(244, 164, 126, 0.8); letter-spacing: 0.08em; }
+
+  .wave {
+    position: absolute;
+    left: 0;
+    bottom: 58px;
+    width: 1080px;
+    height: 64px;
+    opacity: 0.95;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  }
+
+  /* ---------- notes sheet ---------- */
+  .sheet {
+    position: relative;
+    z-index: 4;
+    width: 956px;
+    min-height: 230px;
+    margin: -60px auto 0;
+    background: var(--paper);
+    border-top: 3px solid var(--orange);
+    border-radius: 4px;
+    padding: 21px 28px 19px;
+    box-shadow: 0 34px 60px -30px rgba(43, 31, 64, 0.55);
+  }
+  .sheet-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .sheet-head .k {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: #b8432c;
+  }
+  .sheet-head .m {
+    font-size: 11px;
+    font-weight: 450;
+    color: rgba(59, 44, 86, 0.48);
+    letter-spacing: 0.01em;
+  }
+  .sheet-rule { height: 1px; background: rgba(59, 44, 86, 0.12); margin: 12px 0 14px; }
+  .cols { display: grid; grid-template-columns: 1.3fr 1.08fr 0.92fr; }
+  .col + .col { border-left: 1px solid rgba(59, 44, 86, 0.1); padding-left: 24px; }
+  .col h4 {
+    margin: 0 0 8px;
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    color: rgba(59, 44, 86, 0.42);
+  }
+  .sum p {
+    margin: 0;
+    font-size: 21px;
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .sum p b { font-weight: 600; }
+  .item {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 14px;
+    line-height: 1.5;
+    color: rgba(59, 44, 86, 0.76);
+  }
+  .item + .item { margin-top: 5px; }
+  .item .box {
+    width: 13px;
+    height: 13px;
+    border: 1.3px solid rgba(59, 44, 86, 0.3);
+    border-radius: 3px;
+    flex: none;
+  }
+  .item b { color: var(--ink); font-weight: 600; }
+  .item .due {
+    margin-left: auto;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--ink);
+    background: var(--lav);
+    padding: 3px 5px 2px;
+    border-radius: 3px;
+  }
+  .askq {
+    margin: 0;
+    font-family: "Fraunces", serif;
+    font-style: italic;
+    font-weight: 520;
+    font-variation-settings: "opsz" 24, "wght" 520;
+    font-size: 16.5px;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .aska {
+    margin: 5px 0 0;
+    font-size: 12.5px;
+    line-height: 1.35;
+    color: rgba(59, 44, 86, 0.6);
+  }
+  .stamp {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 8px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #b8432c;
+    background: rgba(240, 102, 74, 0.1);
+    border-radius: 3px;
+    padding: 4px 6px 3px;
+  }
+  .stamp i {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--orange);
+  }
+
+  /* ---------- footer ---------- */
+  .footer {
+    width: 956px;
+    margin: auto auto 0;
+    padding: 16px 0 44px;
+    border-top: 1px solid rgba(59, 44, 86, 0.17);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .url {
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    line-height: 1;
+  }
+  .free {
+    margin-top: 7px;
+    font-size: 13px;
+    font-weight: 450;
+    color: rgba(59, 44, 86, 0.52);
+  }
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    background: var(--orange);
+    color: #fff9f4;
+    border-radius: 999px;
+    padding: 12px 20px 12px 22px;
+    font-size: 16px;
+    font-weight: 600;
+    flex: none;
+    margin-bottom: 1px;
+    box-shadow: 0 10px 24px -10px rgba(240, 102, 74, 0.7);
+  }
+</style>
+</head>
+<body>
+
+<div class="topwrap">
+  <header class="top">
+    <div class="logo">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 100"><defs><clipPath id="y"><circle cx="42" cy="46" r="26"/></clipPath></defs><circle cx="42" cy="46" r="26" fill="#3B2C56"/><circle cx="62" cy="58" r="22" fill="#F0664A"/><circle cx="62" cy="58" r="22" fill="#F4A47E" clip-path="url(#y)"/><text x="100" y="68" font-family="Outfit" font-weight="700" font-size="50" fill="#3B2C56">Dop<tspan fill="#F0664A">p</tspan>io</text></svg>
+    </div>
+    <div class="topmeta">
+      AI NOTE TAKER · 60+ LANGUAGES
+      <span class="dim">FOR MEETINGS, CLASSES &amp; CALLS</span>
+    </div>
+  </header>
+  <div class="rule"></div>
+
+  <section class="hero">
+    <h1>No bot.<span class="l2">Notes <span class="serif">anyway.</span></span></h1>
+    <p class="sub">Doppio takes the notes in <b>meetings, classes and calls</b> — summary, action items and speaker labels, ready when you hang up.</p>
+    <div class="factrow">
+      <div class="fact"><b>60+ languages</b><span>Bangla + English, switched mid-sentence</span></div>
+      <div class="fact"><b>Audio isn’t kept</b><span>Transcribed live, never stored</span></div>
+      <div class="fact"><b>Free: 2 hours a month</b><span>No card needed.</span></div>
+    </div>
+  </section>
+</div>
+
+<section class="band">
+  <div class="band-inner">
+    <div class="band-top">
+      <span><b>IN THE ROOM — 04 PEOPLE, 0 BOTS</b></span>
+      <span class="r">TRANSCRIBED LIVE · NEVER STORED</span>
+    </div>
+    <div class="people">
+      <div class="person"><div class="disc d1">T</div><div class="nm">Tanvir</div><div class="rl">PRODUCT</div></div>
+      <div class="person"><div class="disc d2">P</div><div class="nm">Priya</div><div class="rl">DESIGN</div></div>
+      <div class="person"><div class="disc d3">A</div><div class="nm">Amina</div><div class="rl">ENGINEERING</div></div>
+      <div class="person"><div class="disc d4">M</div><div class="nm">Marco</div><div class="rl">QA</div></div>
+      <div class="person nobot"><div class="disc"><span class="zero">0</span></div><div class="nm">No bot</div><div class="rl">NOTHING TO ADMIT</div></div>
+    </div>
+  </div>
+  <img class="wave" src="wave.svg" alt="">
+</section>
+
+<section class="sheet">
+  <div class="sheet-head">
+    <span class="k">AFTER THE CALL</span>
+    <span class="m">Product sync &nbsp;·&nbsp; 47 min &nbsp;·&nbsp; 4 speakers</span>
+  </div>
+  <div class="sheet-rule"></div>
+  <div class="cols">
+    <div class="col sum">
+      <h4>SUMMARY</h4>
+      <p><b>Ship Friday.</b> QA signs off Thursday; release notes go out Friday morning.</p>
+    </div>
+    <div class="col">
+      <h4>ACTION ITEMS</h4>
+      <div class="item"><span class="box"></span><b>Tanvir</b> final QA <span class="due">THU</span></div>
+      <div class="item"><span class="box"></span><b>Priya</b> release notes <span class="due">FRI</span></div>
+      <div class="item"><span class="box"></span><b>Amina</b> staging deploy <span class="due">WED</span></div>
+    </div>
+    <div class="col">
+      <h4>ASK DOPPIO</h4>
+      <p class="askq">“When do we ship?”</p>
+      <p class="aska">Friday — QA signs off Thursday.</p>
+      <span class="stamp"><i></i>ANSWERED 12:04</span>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div>
+    <div class="url">heydoppio.com</div>
+    <div class="free">Try it free on your next call.</div>
+  </div>
+  <div class="cta">Try free
+    <svg width="15" height="12" viewBox="0 0 15 12" fill="none" aria-hidden="true"><path d="M1 6h12M9 1.5 13.5 6 9 10.5" stroke="#FFF9F4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+</footer>
+
+</body>
+</html>
