@@ -1,8 +1,8 @@
 # Doppio — the note taker that isn't in the room
 
-[![Doppio poster bounty](https://make.fun/badge/u-tarekujjaman-make-a-doppio-poster-post-it-on-x-win-2-3ed42401.svg)](https://make.fun/c/u-tarekujjaman-make-a-doppio-poster-post-it-on-x-win-2-3ed42401?ref=caski)
-[![Rank](https://make.fun/badge/u-tarekujjaman-make-a-doppio-poster-post-it-on-x-win-2-3ed42401/moonic486/entry-doppio-poster/rank.svg)](https://make.fun/c/u-tarekujjaman-make-a-doppio-poster-post-it-on-x-win-2-3ed42401?ref=caski)
-[![Reward](https://make.fun/badge/u-tarekujjaman-make-a-doppio-poster-post-it-on-x-win-2-3ed42401/moonic486/entry-doppio-poster/reward.svg)](https://make.fun/c/u-tarekujjaman-make-a-doppio-poster-post-it-on-x-win-2-3ed42401?ref=caski)
+[![Doppio poster bounty](https://make.fun/badge/u-tarekujjaman-make-a-doppio-poster-post-it-on-x-win-2-3ed42401.svg)](https://make.fun/bounty/u-tarekujjaman-make-a-doppio-poster-post-it-on-x-win-2-3ed42401?ref=caski)
+[![Rank](https://make.fun/badge/u-tarekujjaman-make-a-doppio-poster-post-it-on-x-win-2-3ed42401/moonic486/entry-doppio-poster/rank.svg)](https://make.fun/bounty/u-tarekujjaman-make-a-doppio-poster-post-it-on-x-win-2-3ed42401?ref=caski)
+[![Reward](https://make.fun/badge/u-tarekujjaman-make-a-doppio-poster-post-it-on-x-win-2-3ed42401/moonic486/entry-doppio-poster/reward.svg)](https://make.fun/bounty/u-tarekujjaman-make-a-doppio-poster-post-it-on-x-win-2-3ed42401?ref=caski)
 
 Two original 1080×1350 posters for **Doppio**, the AI note taker for meetings, classes and calls. The idea is the product's own difference: Doppio takes notes in 60+ languages, even when a sentence changes language halfway through, and it does it without a bot joining — and without keeping the audio.
 
@@ -55,4 +55,4 @@ Append one of your own `makefun-` play codes to the post text; the poster itself
 
 ## Bounty
 
-[make.fun bounty page](https://make.fun/c/u-tarekujjaman-make-a-doppio-poster-post-it-on-x-win-2-3ed42401?ref=caski)
+[make.fun bounty page](https://make.fun/bounty/u-tarekujjaman-make-a-doppio-poster-post-it-on-x-win-2-3ed42401?ref=caski)
